@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuel Finder UK</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Fuel Finder" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  </head>
+  <body>
+
+    <!-- Header -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon-wrap">⛽</div>
+          <div>
+            <h1>Fuel Finder UK</h1>
+            <p class="logo-tagline">Find the cheapest fuel near you</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Filter Bar -->
+    <section class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="postcode-input"
+          placeholder="Enter your postcode e.g. BT78 1AA"
+          maxlength="10"
+        />
+        <button id="search-btn">
+          Search
+          <svg class="search-icon" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <button id="location-btn" title="Use my location">📍</button>
+      </div>
+
+      <!-- Fuel Type Tabs -->
+      <div class="fuel-tabs">
+        <button class="tab active" data-fuel="petrol">Petrol</button>
+        <button class="tab" data-fuel="diesel">Diesel</button>
+        <button class="tab" data-fuel="super">Super Unleaded</button>
+      </div>
+
+      <!-- Sort Bar -->
+      <div class="sort-bar">
+        <span class="results-count">Enter a postcode to search</span>
+        <select id="sort-select">
+          <option value="price">Cheapest first</option>
+          <option value="distance">Nearest first</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+      <div id="demo-banner">⚠️ Showing demo data — API connection pending</div>
+      <div id="savings-bar"></div>
+
+      <!-- Map View Toggle -->
+      <div class="view-toggle">
+        <button class="view-btn active" id="list-btn">List</button>
+        <button class="view-btn" id="map-btn">Map</button>
+      </div>
+
+      <!-- Map -->
+      <div id="map-container" style="display:none;">
+        <div id="map"></div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cards-grid" id="cards-container">
+        <div class="no-results">Enter a postcode above and hit Search to find fuel prices near you</div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>Data provided by the UK Government Fuel Finder Scheme · Updated every 30 mins</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
